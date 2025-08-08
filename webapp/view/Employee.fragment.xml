@@ -1,0 +1,109 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<TableSelectDialog noDataText="{i18n>NoEmpFound}" title="{i18n>SelEmp}" search=".handleSearch" confirm=".handleCloseFrag"
+		cancel="closeEmpFrag" items="{ path : 'EMPMODEL>/results', sorter : { path : 'Pernr', descending : false } }">
+		<ColumnListItem>
+			<cells>
+				<ObjectIdentifier title="{EMPMODEL>EmpName}" text="{EMPMODEL>Pernr}"/>
+				<Text text="{EMPMODEL>EmployeeType}"/>
+				<Text text="{EMPMODEL>Post}"/>
+				<Text text="{EMPMODEL>PosType}"/>
+				<Text text="{EMPMODEL>JobTitleCurr}"/>
+				<Text text="{EMPMODEL>DeptCurr}"/>
+				<Text text="{EMPMODEL>CareaCurr}"/>
+				<Text text="{EMPMODEL>CcCurr}"/>
+				<!--Text text="{EMPMODEL>PayScale}" />QJTJ -->
+				<Text text="{EMPMODEL>ScheduCur}"/>
+				<Text text="{EMPMODEL>LocCur}"/>
+				<Text text="{EMPMODEL>AppName}"/>
+				<!--<Text text="{EMPMODEL>AppPernr}" />QJTJ-->
+				<!--Text text="{Width} x {Depth} x {Height} {DimUnit}" />
+				<ObjectNumber
+					number="{WeightMeasure}"
+					unit="{WeightUnit}"
+					state="{
+						path: 'WeightMeasure',
+						formatter: 'sap.m.sample.TableSelectDialog.Formatter.weightState'
+					}" />
+				<ObjectNumber
+					number="{
+						parts:[{path:'Price'},{path:'CurrencyCode'}],
+						type: 'sap.ui.model.type.Currency',
+						formatOptions: {showMeasure: false}
+					}"
+					unit="{CurrencyCode}" /-->
+			</cells>
+		</ColumnListItem>
+		<columns>
+			<Column width="12em">
+				<header>
+					<Text text="{i18n>Employee}"/>
+				</header>
+			</Column>
+			<Column width="12em">
+				<header>
+					<Text text="{i18n>EmploymentType}"/>
+				</header>
+			</Column>
+			<Column width="12em" minScreenWidth="Tablet" demandPopin="true">
+				<header>
+					<Text text="{i18n>Position}"/>
+				</header>
+			</Column>
+			<Column width="8em" minScreenWidth="Tablet" demandPopin="true">
+				<header>
+					<Text text="{i18n>PositionStatus}"/>
+				</header>
+			</Column>
+			<Column width="12em" minScreenWidth="Desktop" demandPopin="true" hAlign="End">
+				<header>
+					<Text text="{i18n>JobTitle}"/>
+				</header>
+			</Column>
+			<Column width="12em" minScreenWidth="Desktop" demandPopin="true" hAlign="Center">
+				<header>
+					<Text text="{i18n>Department}"/>
+				</header>
+			</Column>
+			<Column width="12em" hAlign="Center">
+				<header>
+					<Text text="{i18n>ControllingArea}"/>
+				</header>
+			</Column>
+			<Column width="12em" hAlign="Center">
+				<header>
+					<Text text="{i18n>CostCenter}"/>
+				</header>
+			</Column>
+			<!--Pay level should be hidden in F4 as per user request QJTJ-->
+			<!--<Column
+				minScreenWidth="Desktop"
+				demandPopin="true"
+				hAlign="Center">
+				<header>
+					<Text text="{i18n>PayLevel}" />
+				</header>
+			</Column>-->
+			<Column width="12em" minScreenWidth="Desktop" demandPopin="true" hAlign="Center">
+				<header>
+					<Text text="{i18n>Workschedule}"/>
+				</header>
+			</Column>
+			<Column width="12em" minScreenWidth="Desktop" demandPopin="true" hAlign="Center">
+				<header>
+					<Text text="{i18n>WorkLocation}"/>
+				</header>
+			</Column>
+			<Column width="12em" minScreenWidth="Desktop" demandPopin="true" hAlign="Center">
+				<header>
+					<Text text="{i18n>LineSupervisor}"/>
+				</header>
+			</Column>
+			<!--Approver should be hidden in F4 as per user request QJTJ-->
+			<!--<Column width="12em">
+				<header>
+					<Text text="{i18n>Approver}" />
+				</header>
+			</Column>-->
+		</columns>
+	</TableSelectDialog>
+</core:FragmentDefinition>

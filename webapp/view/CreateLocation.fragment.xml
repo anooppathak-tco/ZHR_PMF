@@ -1,0 +1,79 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout" xmlns:u="sap.ui.unified"
+	xmlns:form="sap.ui.layout.form" class="sapUiSizeCompact">
+	<Dialog title="{i18n>PMF}" contentWidth="30rem" contentHeight="100rem">
+		<content>
+			<Input id="productInput" type="Text" placeholder="Enter Employee ..." showValueHelp="true" valueHelpOnly="true"
+				valueHelpRequest="handleValueHelp" width="30rem" class="sapUiSmallMarginBottom"/>
+			<Label text="{i18n>Justification}"/>
+			<MultiComboBox id="Justification" selectedKey="" change="onChangePurpose" width="30rem">
+				<core:Item key="Conf" text="Promotion"/>
+				<core:Item key="Train" text="Transfer"/>
+			</MultiComboBox>
+			<Label text="{i18n>Position}- Position 1" width="15rem"/>
+			<Select id="Position" width="30rem">
+				<core:Item key="Conf" text="Position 1"/>
+				<core:Item key="Train" text="Position 2"/>
+			</Select>
+			<Label text="{i18n>JobTitle}- Current Job Title " width="15rem"/>
+			<Select id="JobTitle" width="30rem">
+				<core:Item key="Conf" text="Job Title 1"/>
+				<core:Item key="Train" text="Job Title 2"/>
+			</Select>
+			<Label text="{i18n>Department}- Current Department " width="15rem"/>
+			<Select id="Depart" width="30rem">
+				<core:Item key="Conf" text="Department 1"/>
+				<core:Item key="Train" text="Department 2"/>
+			</Select>
+			<Label text="{i18n>CostCenter}- Current Cost Center " width="15rem"/>
+			<Select id="cc" width="30rem">
+				<core:Item key="Conf" text="Cost Center 1"/>
+				<core:Item key="Train" text="Cost Center 2"/>
+			</Select>
+				<Label text="{i18n>PayLevel}- Current Pay Level " width="15rem"/>
+			<Select id="PayLevel" width="30rem">
+				<core:Item key="Conf" text="Pay Level 1"/>
+				<core:Item key="Train" text="Pay Level 2"/>
+			</Select>
+			<Label text="{i18n>Workschedule}- Work schedule " width="15rem"/>
+			<Select id="WS" width="30rem">
+				<core:Item key="Conf" text="Work schedule 1"/>
+				<core:Item key="Train" text="Work schedule 2"/>
+			</Select>
+				<Label text="{i18n>WorkLocation}- Work Location " width="15rem"/>
+			<Select id="WL" width="30rem">
+				<core:Item key="Conf" text="Work Location 1"/>
+				<core:Item key="Train" text="Work Location 2"/>
+			</Select>
+			<!--Label text="{i18n>DeparturePoint}"/>
+				<Select id="CountrySrc" items="{Country>/ety_countrySet}" width="25%">
+					<core:Item key="{Country>Land1}" text="{Country>Landx50}"/>
+				</Select>
+				
+				<Input id="depPlace" showSuggestion="true" />
+				
+				<Select id="depCity" width="25%">
+					<core:Item key="Tengiz" text="Tengiz"/>
+					<core:Item key="Atyrau" text="Atyrau"/>
+				</Select>
+				<DatePicker id="depDate" displayFormat="dd.MM.yyyy" width="50%" valueFormat="MM/dd/yyyy"/>
+				<Label text="{i18n>DestinationPoint}"/>
+				<Select id="CountryDest" items="{Country>/ety_countrySet}" width="25%">
+					<core:Item key="{Country>Land1}" text="{Country>Landx50}"/>
+				</Select>
+				
+				<Input id="desPlace" showSuggestion="true" />
+				
+				<Select id="desCity" width="25%">
+					<core:Item key="Atyrau" text="Atyrau"/>
+					<core:Item key="Tengiz" text="Tengiz"/>
+				</Select>
+				<DatePicker id="desDate" displayFormat="dd.MM.yyyy" width="50%" valueFormat="MM/dd/yyyy"/-->
+		</content>
+		<beginButton>
+			<Button text="{i18n>OK}" press="onAddTrip"/>
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>Cancel}" press="closeLocFrag"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

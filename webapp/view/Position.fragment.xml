@@ -1,0 +1,88 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<TableSelectDialog noDataText="{i18n>NoPosFound}" title="{i18n>SelPos}" search=".handleSearchPos" confirm=".handlePostSelFrag"
+		cancel="closePosFrag" items="{ path : 'POSMODEL>/results', sorter : { path : 'Position', descending : false } }">
+		<ColumnListItem highlight="{=${POSMODEL>OCCIND}==='X'?'Error':'None'}">
+			<cells>
+				<ObjectIdentifier title="{POSMODEL>JobTitle}" text="{POSMODEL>Position}"/>
+				<Text text="{POSMODEL>PosType}"/>
+				<Text text="{POSMODEL>Department}"/>
+				<Text text="{POSMODEL>Carea}"/>
+				<Text text="{POSMODEL>Cc}"/>
+				<!--     <Text text="{POSMODEL>PayLow}" /> -->
+				<Text text="{POSMODEL>Schedule}"/>
+				<Text text="{POSMODEL>Location}"/>
+				<Text text="{POSMODEL>AppName}"/>
+				<Text text="{POSMODEL>OCCIND}"/>
+				<Text text="{POSMODEL>OCCPernr}"/>
+				<Text text="{POSMODEL>OCCName}"/>
+				<Text text="{POSMODEL>SupPernr}"/>
+				<!--Text text="{Width} x {Depth} x {Height} {DimUnit}" />
+				<ObjectNumber
+					number="{WeightMeasure}"
+					unit="{WeightUnit}"
+					state="{
+						path: 'WeightMeasure',
+						formatter: 'sap.m.sample.TableSelectDialog.Formatter.weightState'
+					}" />
+				<ObjectNumber
+					number="{
+						parts:[{path:'Price'},{path:'CurrencyCode'}],
+						type: 'sap.ui.model.type.Currency',
+						formatOptions: {showMeasure: false}
+					}"
+					unit="{CurrencyCode}" /-->
+			</cells>
+		</ColumnListItem>
+		<columns>
+			<Column width="12em">
+				<header>
+					<Text text="{i18n>Position}"/>
+				</header>
+			</Column>
+			<Column width="12em">
+				<header>
+					<Text text="{i18n>PositionStatus}"/>
+				</header>
+			</Column>
+			<Column width="12em" minScreenWidth="Desktop" demandPopin="true" hAlign="Center">
+				<header>
+					<Text text="{i18n>Department}"/>
+				</header>
+			</Column>
+			<Column width="12em" minScreenWidth="Desktop" demandPopin="true" hAlign="Center">
+				<header>
+					<Text text="{i18n>ControllingArea}"/>
+				</header>
+			</Column>
+			<Column width="12em" minScreenWidth="Desktop" demandPopin="true" hAlign="Center">
+				<header>
+					<Text text="{i18n>CostCenter}"/>
+				</header>
+			</Column>
+			<!--<Column width="12em"-->
+			<!--	minScreenWidth="Desktop"-->
+			<!--	demandPopin="true"-->
+			<!--	hAlign="Center">-->
+			<!--	<header>-->
+			<!--		<Text text="{i18n>PayLevel}" />-->
+			<!--	</header>-->
+			<!--</Column>-->
+			<Column width="12em" minScreenWidth="Desktop" demandPopin="true" hAlign="Center">
+				<header>
+					<Text text="{i18n>Workschedule}"/>
+				</header>
+			</Column>
+			<Column width="12em" minScreenWidth="Desktop" demandPopin="true" hAlign="Center">
+				<header>
+					<Text text="{i18n>WorkLocation}"/>
+				</header>
+			</Column>
+			<Column width="12em" minScreenWidth="Desktop" demandPopin="true" hAlign="Center">
+				<header>
+					<Text text="{i18n>LineSupervisor}"/>
+				</header>
+			</Column>
+				
+		</columns>
+	</TableSelectDialog>
+</core:FragmentDefinition>

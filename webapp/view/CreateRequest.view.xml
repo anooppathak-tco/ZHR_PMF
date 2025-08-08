@@ -1,0 +1,278 @@
+<mvc:View controllerName="tco.pmfApprove.controller.CreateRequest" xmlns="sap.uxap" xmlns:m="sap.m" xmlns:f="sap.f"
+	xmlns:form="sap.ui.layout.form" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout">
+	<ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false"
+		headerContentPinnable="true" isChildPage="true" upperCaseAnchorBar="false">
+		<headerTitle>
+			<ObjectPageDynamicHeaderTitle>
+				<expandedHeading>
+					<m:Title text="{i18n>CreatePMF}" wrapping="true" class="sapUiSmallMarginEnd"/>
+				</expandedHeading>
+				<!--snappedHeading>
+					<m:FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+						<m:FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+							<f:Avatar src="https://sapui5.hana.ondemand.com/{products>ProductPicUrl}" displaySize="S" displayShape="Square" class="sapUiTinyMarginEnd"/>
+							<m:Title text="{EmpModel>/EmpName}" wrapping="true"/>
+						</m:FlexBox>
+					</m:FlexBox>
+				</snappedHeading-->
+				<navigationActions>
+					<m:OverflowToolbarButton type="Transparent" icon="sap-icon://full-screen" press=".handleFullScreen" tooltip="{i18n>FullScreen}"
+						visible="{= ${/actionButtonsInfo/midColumn/fullScreen} !== null }"/>
+					<m:OverflowToolbarButton type="Transparent" icon="sap-icon://exit-full-screen" press=".handleExitFullScreen" tooltip="{i18n>ExitFullScreen}"
+						visible="{= ${/actionButtonsInfo/midColumn/exitFullScreen} !== null }"/>
+					<m:OverflowToolbarButton type="Transparent" icon="sap-icon://decline" press=".handleClose" tooltip="{i18n>Closecolumn}"
+						visible="{= ${/actionButtonsInfo/midColumn/closeColumn} !== null }"/>
+				</navigationActions>
+				<actions>
+					<m:Button id="subBtn" text="{i18n>Submit}" type="Accept" press="onSubmit"/>
+					<m:Button text="{i18n>Reset}" type="Reject" press="onReset"/>
+				</actions>
+			</ObjectPageDynamicHeaderTitle>
+		</headerTitle>
+		<sections>
+			<ObjectPageSection title="{i18n>GeneralInformation}">
+				<subSections>
+					<ObjectPageSubSection>
+						<blocks>
+							<m:VBox>
+								<form:SimpleForm maxContainerCols="2" editable="false" layout="ResponsiveGridLayout" labelSpanL="12" labelSpanM="12" emptySpanL="0"
+									emptySpanM="0" columnsL="3" columnsM="3">
+									<core:Title text="{i18n>GeneralDetails}"/>
+									<m:Label text="{i18n>Employee}"/>
+									<m:Input id="employeeInput" type="Text" placeholder="{i18n>EnterEmployeePH}" showValueHelp="true" valueHelpOnly="true"
+										valueHelpRequest="handleValueHelp"/>
+									<m:Label text="{i18n>Employee}"/>
+									<m:Input id="EmpName" editable="false"/>
+									<!--qxyo -->
+									<m:Label text="{i18n>EmploymentType}"/>
+									<m:Input id="EmpType" editable="false"/>
+									<m:Label id="refLabel" text="{i18n>Referred}" visible="false"/>
+									<m:Input id="Ref" editable="false" visible="false"/>
+									<m:Label text="{i18n>Justification}"/>
+									<m:MultiComboBox id="Justification" selectedKey="" selectionChange="onChangePurpose" items="{ path: 'TripModel>/ety_reasonSet' }"
+										required="true">
+										<core:Item key="{TripModel>REASON}" text="{TripModel>REASON}"/>
+									</m:MultiComboBox>
+									<m:Label text="{i18n>JustificationRes}"/>
+									<m:TextArea id="JustText" maxLength="255"/>
+									<m:Label text="{i18n>BeginDate}"/>
+									<m:DatePicker id="begDate" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" width="100%" required="true"
+										change=".onResetAfterBegdaChange"/>
+									<m:Label text="{i18n>EndDate}"/>
+									<!--End Date should not be mandatory QJTJ-->
+									<m:DatePicker id="endDate" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" width="100%" required="true"/>
+									<core:Title text="{i18n>Current} {i18n>Details}"/>
+									<m:Label text="{i18n>Position}"/>									
+									<m:Input id="currPost" editable="false"/>
+									<!--curr Pos code-->
+									<m:Label text="{i18n>Positioncode}"/>									
+									<m:Input id="currPostCode" editable="false"/>
+									<!--QXYO-->
+									<m:Label text="{i18n>PositionStatus}"/>
+									<m:Input id="currPosStat" editable="false"/>
+									<!--QXYO-->
+									<m:Label text="{i18n>JobTitle}"/>
+									<m:Input id="currJobTitle" editable="false"/>
+									<m:Label text="{i18n>PositionStartDate}"/>
+									<m:DatePicker id="posStDt" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" editable="false"/>
+									<!--<m:Input id="posStDt" editable="false"/>-->
+									<m:Label text="{i18n>PositionEndDate}"/>
+									<m:DatePicker id="posEndDt" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" editable="false"/>
+									<m:Label text="{i18n>Department}"/>
+									<m:Input id="currDept" editable="false"/>
+									<m:Label text="{i18n>ControllingArea}"/>
+									<m:Input id="cntrlArea" editable="false"/>
+									<m:Label text="{i18n>CostCenter}"/>
+									<m:Input id="currCC" editable="false"/>
+									<m:Label id="currpayLevelLbl" text="{i18n>PayLevel}"/>
+									<m:Input id="currPay" editable="false"/>
+									<!--added by QXYO -->
+									<m:Label id="currbaseSaleLbl" text="{i18n>BaseSal}"/>
+									<m:Input id="currBaseSal" editable="false"/>
+									<!-- QXYO -->
+									<m:Label text="{i18n>Workschedule}"/>
+									<m:Input id="currWS" editable="false"/>
+									<m:Label text="{i18n>WorkLocation}"/>
+									<m:Input id="currWL" editable="false"/>
+									<m:Label text="{i18n>LineSupervisor}"/>
+									<m:Input id="currLS" editable="false"/>
+									<core:Title text="{i18n>New} {i18n>Details}"/>
+									<m:Label id="lblPosition" text="{i18n>Position}"/>
+									<m:Input id="Position" type="Text" placeholder="{i18n>EnterPositionPH}" showValueHelp="true" valueHelpOnly="true"
+										valueHelpRequest="handleValueHelpPosition" required="true" visible="false" enabled="false"/>
+									
+									<!--curr Pos code-->
+									<m:Label text="{i18n>newPositioncode}"/>									
+									<m:Input id="newPostCode" editable="false"/>
+
+									<m:Label id="lblPositionText" text="{i18n>Position}"/>
+									<m:MessageStrip id="PositionText" visible="true" text="{i18n>PositionText}" type="Information" showIcon="true"/>
+									<!--QJTJ-->
+									<!--m:Select id="Position" width="30rem">
+										<core:Item key="Conf" text="Position 1"/>
+										<core:Item key="Train" text="Position 2"/>
+									</m:Select-->
+									<!--QXYO-->
+									<m:Label text="{i18n>PositionStatus}"/>
+									<m:Input id="posStat" editable="false"/>
+									<!--QXYO-->
+									<m:Label text="{i18n>JobTitle}"/>
+									<m:Input id="JobTitle" editable="false"/>
+									<m:Label text="{i18n>PositionStartDate}"/>
+									<m:DatePicker id="newPosStDt" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" editable="false"/>
+									<!--<m:Input id="posStDt" editable="false"/>-->
+									<m:Label text="{i18n>PositionEndDate}"/>
+									<m:DatePicker id="newPosEndDt" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" editable="false"/>
+									<m:Label text="{i18n>Department}"/>
+									<m:Input id="Depart" editable="false"/>
+									<m:Label text="{i18n>ControllingArea}"/>
+									<m:Input id="cntrlAreaNew" editable="false"/>
+									<m:Label text="{i18n>CostCenter}"/>
+									<m:Input id="cc" editable="false"/>
+									<m:Label id="payLevelLbl" text="{i18n>PayLevel}"/>
+									<m:ComboBox id="PayScale" items="{TripModel>/ety_payscaleSet}" change="onChange">
+										<core:Item key="{TripModel>PayScale}" text="{TripModel>PayScale}"/>
+									</m:ComboBox>
+									<!--added by QXYO -->
+									<m:Label id="baseSaleLbl" text="{i18n>BaseSal}"/>
+									<m:Input id="BaseSal" type="Number"/>
+									<!-- QXYO -->
+									<m:Label text="{i18n>Workschedule}"/>
+									<m:Input id="WS" editable="false"/>
+									<m:Label text="{i18n>WorkLocation}"/>
+									<m:Input id="WL" editable="false"/>
+									<m:Label text="{i18n>LineSupervisor}"/>
+									<m:Input id="LS" editable="false"/>
+									<m:Label text="" visible="false"/>
+									<m:Input id="supPernr" visible="false"/>
+									<m:Label text=""/>
+									<m:Button text="{i18n>Add}" press="onAddEmp" visible="false"/>
+								</form:SimpleForm>
+								<m:UploadCollection noDataDescription="{i18n>UploadText1}" uploadUrl="/sap/opu/odata/sap/ZHR_ATTACHMENT_SRV/FilesSet" id="UploadCollection"
+									multiple="true" sameFilenameAllowed="true" instantUpload="false" beforeUploadStarts="onBeforeUploadStarts"></m:UploadCollection>
+							</m:VBox>
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+			<ObjectPageSection title="{i18n>PMF}" visible="false">
+				<subSections>
+					<ObjectPageSubSection>
+						<blocks>
+							<m:ScrollContainer width="100%" horizontal="true" vertical="true" focusable="true">
+								<m:Table id="PMFTable" items="{PMFDetailsModel>/EmpPoints}" mode="SingleSelectLeft" visible="false">
+									<m:headerToolbar>
+										<m:OverflowToolbar>
+											<m:ToolbarSpacer/>
+											<!--<m:Button icon="sap-icon://add" tooltip="{i18n>AddTripPoints}" press="onAddFrag"/>-->
+											<m:Button icon="sap-icon://delete" tooltip="{i18n>DeleteTripPoints}" press="onDelTrip"/>
+										</m:OverflowToolbar>
+									</m:headerToolbar>
+									<m:columns>
+										<m:Column width="6em">
+											<m:Text text="{i18n>Employee}"/>
+										</m:Column>
+										<!--qxyo started -->
+										<m:Column width="10em">
+											<m:Text text="{i18n>EmploymentType}"/>
+										</m:Column>
+										<m:Column width="8em">
+											<m:Text text="{i18n>BeginDate}"/>
+										</m:Column>
+										<m:Column width="8em">
+											<m:Text text="{i18n>EndDate}"/>
+										</m:Column>
+										<m:Column width="8em">
+											<m:Text text="{i18n>Position}"/>
+										</m:Column>
+										<!--qxyo started -->
+										<m:Column width="8em">
+											<m:Text text="{i18n>PositionStatus}"/>
+										</m:Column>
+										<!--qxyo started -->
+										<m:Column width="8em">
+											<m:Text text="{i18n>JobTitle}"/>
+										</m:Column>
+										<m:Column width="10em">
+											<m:Text text="{i18n>PositionStartDate}"/>
+										</m:Column>
+										<m:Column width="9em">
+											<m:Text text="{i18n>PositionEndDate}"/>
+										</m:Column>
+										<m:Column width="9em">
+											<m:Text text="{i18n>Department}"/>
+										</m:Column>
+										<m:Column width="7em">
+											<m:Text text="{i18n>ControllingArea}"/>
+										</m:Column>
+										<m:Column width="7em">
+											<m:Text text="{i18n>CostCenter}"/>
+										</m:Column>
+										<m:Column width="10em" id="payLevelCol">
+											<m:Text text="{i18n>PayLevel}"/>
+										</m:Column>
+										<!--qxyo started -->
+										<m:Column width="16em" id="baseSaleCol">
+											<m:Text text="{i18n>BaseSal}"/>
+										</m:Column>
+										<m:Column width="8em">
+											<m:Text text="{i18n>Workschedule}"/>
+										</m:Column>
+										<m:Column width="8em">
+											<m:Text text="{i18n>WorkLocation}"/>
+										</m:Column>
+										<m:Column width="8em">
+											<m:Text text="{i18n>LineSupervisor}"/>
+										</m:Column>
+										<m:Column width="10em">
+											<m:Text text="{i18n>Justification}"/>
+										</m:Column>
+										<m:Column width="12em">
+											<m:Text text="{i18n>JustificationRes}"/>
+										</m:Column>
+									</m:columns>
+									<m:items>
+										<m:ColumnListItem press="onDelTrip">
+											<m:cells>
+												<m:ObjectIdentifier title="{PMFDetailsModel>EmpName} " text="{PMFDetailsModel>Pernr}"/>
+												<m:ObjectIdentifier title="{PMFDetailsModel>EmployeeType}"/>
+												<m:ObjectIdentifier
+													title="{ path:'PMFDetailsModel>Begda', type:'sap.ui.model.type.Date', formatOptions:{ style:'medium', source:{ pattern:'YYYY-MM-dd' } } }"/>
+												<m:ObjectIdentifier
+													title="{ path:'PMFDetailsModel>Endda', type:'sap.ui.model.type.Date', formatOptions:{ style:'medium', source:{ pattern:'YYYY-MM-dd' } } }"/>
+												<m:ObjectIdentifier title="{PMFDetailsModel>PostNew}"/>
+												<m:ObjectIdentifier title="{PMFDetailsModel>PosType}"/>
+												<m:ObjectIdentifier title="{PMFDetailsModel>JobTitleNew}"/>
+												<m:ObjectIdentifier
+													title="{ path:'PMFDetailsModel>BegdaNew', type:'sap.ui.model.type.Date', formatOptions:{ style:'medium', source:{ pattern:'YYYY-MM-dd' } } }"/>
+												<m:ObjectIdentifier
+													title="{ path:'PMFDetailsModel>EnddaNew', type:'sap.ui.model.type.Date', formatOptions:{ style:'medium', source:{ pattern:'YYYY-MM-dd' } } }"/>
+												<m:ObjectIdentifier title="{PMFDetailsModel>DeptNew}"/>
+												<m:ObjectIdentifier title="{PMFDetailsModel>CareaNew}"/>
+												<m:ObjectIdentifier title="{PMFDetailsModel>CcNew}"/>
+												<m:ObjectIdentifier title="{PMFDetailsModel>PayScaleNew}"/>
+												<m:ObjectIdentifier title="{PMFDetailsModel>AnnBaseNew}"/>
+												<m:ObjectIdentifier title="{PMFDetailsModel>ScheduNew}"/>
+												<m:ObjectIdentifier title="{PMFDetailsModel>LocNew}"/>
+												<m:ObjectIdentifier title="{PMFDetailsModel>AppNameNew}"/>
+												<m:ObjectIdentifier title="{PMFDetailsModel>Justification}"/>
+												<m:ObjectIdentifier title="{PMFDetailsModel>reason}"/>
+											</m:cells>
+										</m:ColumnListItem>
+									</m:items>
+								</m:Table>
+							</m:ScrollContainer>
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+		</sections>
+		<footer>
+			<m:OverflowToolbar>
+				<m:ToolbarSpacer/>
+				<m:Button type="Accept" text="{i18n>Save}"/>
+				<m:Button type="Reject" text="{i18n>Cancel}"/>
+			</m:OverflowToolbar>
+		</footer>
+	</ObjectPageLayout>
+</mvc:View>

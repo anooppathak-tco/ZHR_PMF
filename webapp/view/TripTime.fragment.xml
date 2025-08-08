@@ -1,0 +1,43 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout" xmlns:u="sap.ui.unified" class="sapUiSizeCompact">
+	<Dialog title="{i18n>TripTime}" contentWidth="30rem">
+		<content>
+			<Table id="tripTime" items="{path : 'DetailModel>ety_tripTime/results'}" noDataText="{i18n>NoTripDates}">
+				<columns>
+					<Column width="10rem">
+						<Text text="{i18n>Date}"/>
+					</Column>
+					<Column>
+						<Text text="{i18n>Day}"/>
+					</Column>
+					<Column>
+						<Text text="{i18n>Hours}"/>
+					</Column>
+					<Column>
+						<Text text="{i18n>OverTime}"/>
+					</Column>
+				</columns>
+				<items>
+					<ColumnListItem>
+						<cells>
+							<DatePicker displayFormat="yyyy.dd.MM" dateValue="{DetailModel>Date}" editable="false" />
+							<!--Text id="dat" text="{DetailModel>Date}"/-->
+							<!--Text text="{products>tDay}"/-->
+							<Text text="{path:'{DetailModel>Date}' , formatter : '.formatter.dayText'}"/>
+							<Input id="Hours" value="{DetailModel>Hours}" editable="{editModel>flag}"/>
+							<Input id="OTH" value="{DetailModel>OverTime}" editable="{editModel>flag}"/>
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table>
+		</content>
+		<!--<beginButton>
+			<Button text="{i18n>Save}" press="saveTimeSpent"/>
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>Cancel}" press="closeTimeSpent"/>
+		</endButton>-->
+		<endButton>
+			<Button text="{i18n>OK}" press="closeTimeSpent"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

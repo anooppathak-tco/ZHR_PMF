@@ -1,0 +1,267 @@
+{
+	"ApprovalCollection": [{
+		"Pernr": "HT-1000",
+		"TType": "Internal",
+		"TPurpose": "Performance of work duties",
+		"TPurposeSub": "Meetings",
+		"startDate": "30/08/2020",
+		"endDate": "15/09/2020",
+		"Department": "Finance",
+		"Position": "Business Analyst",
+		"Category": "Laptops",
+		"MainCategory": "Contractors",
+		"TaxTarifCode": "1",
+		"SupplierName": "Very Best Screens",
+		"WeightMeasure": 40,
+		"WeightUnit": "hrs",
+		"Description": "Notebook Basic 15 with 2,80 GHz quad core, 15\" LCD, 4 GB DDR3 RAM, 500 GB Hard Disc, Windows 8 Pro",
+		"Name": "Roger Davis",
+		"DateOfSale": "2017-03-26",
+		"ProductPicUrl": "https://openui5.hana.ondemand.com/test-resources/sap/ui/documentation/sdk/images/HT-1000.jpg",
+		"Status": "Available",
+		"Quantity": 10,
+		"UoM": "PC",
+		"CurrencyCode": "EUR",
+		"Price": 956,
+		"Width": 30,
+		"Depth": 18,
+		"Height": 3,
+		"DimUnit": "cm",
+		"TripPoints": [{
+			"Departure": "DL, India",
+			"Destination": "CH, USA",
+			"DepDate": "30/08/2020",
+			"DestDate": "31/08/2020"
+		}, {
+			"Departure": "CH, USA",
+			"Destination": "NY, USA",
+			"DepDate": "10/09/2020",
+			"DestDate": "10/09/2020"
+		}, {
+			"Departure": "NY, USA",
+			"Destination": "DL, India",
+			"DepDate": "14/09/2020",
+			"DestDate": "15/09/2020"
+		}],
+		"tripTime": []
+
+	}, {
+		"Pernr": "HT-1001",
+		"TType": "External",
+		"TPurpose": "Training, advanced Training or Retraining",
+		"TPurposeSub": "Retraining",
+		"startDate": "25/08/2020",
+		"endDate": "10/09/2020",
+		"Department": "HR",
+		"Position": "Training Specialist",
+		"Category": "Laptops",
+		"MainCategory": "Partner Secondee",
+		"TaxTarifCode": "1",
+		"SupplierName": "Very Best Screens",
+		"WeightMeasure": 45,
+		"WeightUnit": "hrs",
+		"Description": "Notebook Basic 17 with 2,80 GHz quad core, 17\" LCD, 4 GB DDR3 RAM, 500 GB Hard Disc, Windows 8 Pro",
+		"Name": "John Doe",
+		"DateOfSale": "2017-04-17",
+		"ProductPicUrl": "https://openui5.hana.ondemand.com/test-resources/sap/ui/documentation/sdk/images/HT-1001.jpg",
+		"Status": "Available",
+		"Quantity": 20,
+		"UoM": "PC",
+		"CurrencyCode": "EUR",
+		"Price": 1249,
+		"Width": 29,
+		"Depth": 17,
+		"Height": 3.1,
+		"DimUnit": "cm",
+		"TripPoints": [{
+			"Departure": "PR, France",
+			"Destination": "LDN, UK",
+			"DepDate": "25/08/2020",
+			"DestDate": "25/08/2020"
+		}, {
+			"Departure": "LDN, UK",
+			"Destination": "PR, France",
+			"DepDate": "10/09/2020",
+			"DestDate": "10/09/2020"
+		}],
+		"tripTime": []
+	
+	}, {
+		"Pernr": "HT-1002",
+		"TType": "",
+		"TPurpose": "",
+		"TPurposeSub": "",
+		"startDate": "",
+		"endDate": "",
+		"Department": "HR",
+		"Position": "Training Specialist",
+		"Name": "Parth Shah",
+		"ProductPicUrl": "https://openui5.hana.ondemand.com/test-resources/sap/ui/documentation/sdk/images/HT-1001.jpg",
+		"Status": "Available",
+		"TripPoints": [],
+		"tripTime": []
+	}],
+	"ApprovalCollectionStats": {
+		"Counts": {
+			"Total": 2,
+			"Weight": {
+				"Ok": 53,
+				"Heavy": 51,
+				"Overweight": 19
+			}
+		},
+		"Groups": {
+			"Category": {
+				"Accessories": 34,
+				"Desktop Computers": 7,
+				"Flat Screens": 2,
+				"Keyboards": 4,
+				"Laptops": 11,
+				"Printers": 9,
+				"Smartphones and Tablets": 9,
+				"Mice": 7,
+				"Computer System Accessories": 8,
+				"Graphics Card": 4,
+				"Scanners": 4,
+				"Speakers": 3,
+				"Software": 8,
+				"Telekommunikation": 3,
+				"Servers": 3,
+				"Flat Screen TVs": 3
+			},
+			"SupplierName": {
+				"Titanium": 21,
+				"Technocom": 22,
+				"Red Point Stores": 7,
+				"Very Best Screens": 14,
+				"Smartcards": 2,
+				"Alpha Printers": 5,
+				"Printer for All": 8,
+				"Oxynum": 8,
+				"Fasttech": 15,
+				"Ultrasonic United": 15,
+				"Speaker Experts": 3,
+				"Brainsoft": 3
+			}
+		},
+		"Filters": [{
+				"type": "Category",
+				"values": [{
+					"text": "Accessories",
+					"data": 34
+				}, {
+					"text": "Desktop Computers",
+					"data": 7
+				}, {
+					"text": "Flat Screens",
+					"data": 2
+				}, {
+					"text": "Keyboards",
+					"data": 4
+				}, {
+					"text": "Laptops",
+					"data": 11
+				}, {
+					"text": "Printers",
+					"data": 9
+				}, {
+					"text": "Smartphones and Tablets",
+					"data": 9
+				}, {
+					"text": "Mice",
+					"data": 7
+				}, {
+					"text": "Computer System Accessories",
+					"data": 8
+				}, {
+					"text": "Graphics Card",
+					"data": 4
+				}, {
+					"text": "Scanners",
+					"data": 4
+				}, {
+					"text": "Speakers",
+					"data": 3
+				}, {
+					"text": "Software",
+					"data": 8
+				}, {
+					"text": "Telekommunikation",
+					"data": 3
+				}, {
+					"text": "Servers",
+					"data": 3
+				}, {
+					"text": "Flat Screen TVs",
+					"data": 3
+				}]
+			}, {
+				"type": "SupplierName",
+				"values": [{
+					"text": "Titanium",
+					"data": 21
+				}, {
+					"text": "Technocom",
+					"data": 22
+				}, {
+					"text": "Red Point Stores",
+					"data": 7
+				}, {
+					"text": "Very Best Screens",
+					"data": 14
+				}, {
+					"text": "Smartcards",
+					"data": 2
+				}, {
+					"text": "Alpha Printers",
+					"data": 5
+				}, {
+					"text": "Printer for All",
+					"data": 8
+				}, {
+					"text": "Oxynum",
+					"data": 8
+				}, {
+					"text": "Fasttech",
+					"data": 15
+				}, {
+					"text": "Ultrasonic United",
+					"data": 15
+				}, {
+					"text": "Speaker Experts",
+					"data": 3
+				}, {
+					"text": "Brainsoft",
+					"data": 3
+				}]
+			}
+
+		]
+	},
+	"TripReason": [
+
+		{
+			"TRId": "1",
+			"Reason": "Participation in the Conference"
+		}, {
+			"TRId": "2",
+			"Reason": "Participation in negotitations"
+		}, {
+			"TRId": "3",
+			"Reason": "Meetings"
+		}, {
+			"TRId": "4",
+			"Reason": "Training"
+		}, {
+			"TRId": "5",
+			"Reason": "Advanced Training"
+		}, {
+			"TRId": "6",
+			"Reason": "Retraining"
+		}, {
+			"TRId": "7",
+			"Reason": "Others"
+		}
+
+	]
+}

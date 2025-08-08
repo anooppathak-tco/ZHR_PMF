@@ -1,0 +1,114 @@
+{
+    "resources": [
+        {
+            "name": "mockdata/data.json"
+        },
+        {
+            "name": "mockdata/products.json"
+        },
+        {
+            "name": "controller/CreateRequest.controller.js"
+        },
+        {
+            "name": "controller/App.controller.js"
+        },
+        {
+            "name": "controller/Detail.controller.js"
+        },
+        {
+            "name": "controller/Master.controller.js"
+        },
+        {
+            "name": "view/AboutPage.view.xml"
+        },
+        {
+            "name": "view/CreateTripTime.fragment.xml"
+        },
+        {
+            "name": "view/TripTime.fragment.xml"
+        },
+        {
+            "name": "view/App.view.xml"
+        },
+        {
+            "name": "view/Master.view.xml"
+        },
+        {
+            "name": "view/Position.fragment.xml"
+        },
+        {
+            "name": "view/CreateRequest.view.xml"
+        },
+        {
+            "name": "view/Upload.fragment.xml"
+        },
+        {
+            "name": "view/Employee.fragment.xml"
+        },
+        {
+            "name": "view/CreateLocation.fragment.xml"
+        },
+        {
+            "name": "view/Detail.view.xml"
+        },
+        {
+            "name": "xlReadUtil/xlsx.js"
+        },
+        {
+            "name": "xlReadUtil/TCOTemplate.xlsx"
+        },
+        {
+            "name": "xlReadUtil/xlsx.full.min.js"
+        },
+        {
+            "name": ".user.project.json"
+        },
+        {
+            "name": "resources.json",
+            "merged": true
+        },
+        {
+            "name": "i18n/i18n_kk.properties",
+            "raw": "i18n/i18n.properties"
+        },
+        {
+            "name": "i18n/i18n_ru.properties",
+            "raw": "i18n/i18n.properties"
+        },
+        {
+            "name": "i18n/i18n.properties",
+            "raw": "i18n/i18n.properties"
+        },
+        {
+            "name": "manifest.json"
+        },
+        {
+            "name": "model/formatter.js"
+        },
+        {
+            "name": "localService/ZGW_HR_PMF_SRV/metadata.xml"
+        },
+        {
+            "name": "localService/metadata.xml"
+        },
+        {
+            "name": "Component-preload.js",
+            "merged": true
+        },
+        {
+            "name": "Component.js"
+        },
+        {
+            "name": "neo-app.json"
+        },
+        {
+            "name": "index.html"
+        },
+        {
+            "name": "css/style.css"
+        },
+        {
+            "name": ".project.json"
+        }
+    ]
+}

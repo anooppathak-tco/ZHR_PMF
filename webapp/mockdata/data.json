@@ -1,0 +1,102 @@
+{
+  "d" : {
+        "TripId" : 1,
+        "Pernr" : 303,
+        "Plannr" : 1,
+        "Variante" : 0,
+        "RaisedBy" : "",
+        "DateBeg" : "20200901",
+        "DateEnd" : "20200905",
+        "Status" : "SUBMITTED",
+        "MainPurpose" : "TRAINING",
+        "SubPurpose" : "ADVANCED TRAINING",
+        "OtherPurpose" : "",
+        "IsSub" : "OT",
+        "Substiture" : 0,
+        "SubName" : "",
+        "Activity" : "INTERNAL",
+        "EmployeeName" : "Maira M",
+        "BadgeNo" : "15601223",
+        "Dept" : "IT",
+        "EmpType" : "CONTRACTOR",
+        "AppPernr" : 100,
+        "AppName" : "00000100",
+        "AppStatus" : "",
+        "AppComment" : "",
+        "HRPernr" : 200,
+        "HRName" : "",
+        "HRStatus" : "",
+        "HRComment" : "",
+        "Timesheet" : "",
+        "Prikaz" : "",
+        "PrikazLoc" : "",
+        "ety_tripLocation" :
+           [
+            {
+              "TripID" : 1,
+              "Pernr" : 303,
+              "Plannr" : 1,
+              "Variante" : 1,
+              "DateBeg" : "20200901",
+              "TimeBeg" : "",
+              "DateEnd" : "20200905",
+              "TimeEnd" : "",
+              "BegLoc" : "ATYRAU",
+              "BegCountry" : "KZ",
+              "LocationEnd" : "NUR-SULTAN",
+              "CountryEnd" : "KZ"
+            }
+          ]
+        ,
+        "ety_tripTime" :
+          [
+            {
+              "TripId" : 1,
+              "Pernr" : 303,
+              "Plannr" : 1,
+              "Variante" : 1,
+              "Date" : "20200901",
+              "Hours" : "8.0E0",
+              "OverTime" : "4.0E0"
+            },
+            {
+              "TripId" : 1,
+              "Pernr" : 303,
+              "Plannr" : 1,
+              "Variante" : 1,
+              "Date" : "20200902",
+              "Hours" : "8.0E0",
+              "OverTime" : "4.0E0"
+            },
+            {
+              "TripId" : 1,
+              "Pernr" : 303,
+              "Plannr" : 1,
+              "Variante" : 1,
+              "Date" : "20200903",
+              "Hours" : "8.0E0",
+              "OverTime" : "4.0E0"
+            },
+            {
+
+              "TripId" : 1,
+              "Pernr" : 303,
+              "Plannr" : 1,
+              "Variante" : 1,
+              "Date" : "20200904",
+              "Hours" : "8.0E0",
+              "OverTime" : "4.0E0"
+            },
+            {
+              "TripId" : 1,
+              "Pernr" : 303,
+              "Plannr" : 1,
+              "Variante" : 1,
+              "Date" : "20200905",
+              "Hours" : "8.0E0",
+              "OverTime" : "4.0E0"
+            }
+          ]
+
+      }
+}

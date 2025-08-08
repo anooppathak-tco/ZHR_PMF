@@ -1,0 +1,15 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout" xmlns:u="sap.ui.unified" class="sapUiSizeCompact">
+	<Dialog title="{i18n>UploadTripDetails}">
+		<content>
+			<l:VerticalLayout>
+				<u:FileUploader id="fileUploader" name="myFileUpload" tooltip="{i18n>Upload_tt}" uploadComplete="handleExcelUpload"
+					change="handleValueChange" typeMissmatch="handleTypeMissmatch" style="Emphasized" fileType="xls,xlsx" placeholder="{i18n>UploadPlaceholder}"
+					useMultipart="false" sendXHR="true" class="paddingLeft"></u:FileUploader>
+				<Button text="{i18n>Upload}" press="handleUploadPress" class="paddingLeft"/>
+			</l:VerticalLayout>
+		</content>
+		<beginButton>
+			<Button text="{i18n>Cancel}" press="closeUpDialog"/>
+		</beginButton>
+	</Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edmx:Edmx xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData"
+	xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" Version="1.0">
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema xml:lang="en" xmlns="http://schemas.microsoft.com/ado/2008/09/edm" sap:schema-version="1" Namespace="ZGW_HR_PMF_SRV">
+			<EntityType sap:content-version="1" Name="ety_workflow">
+				<Key>
+					<PropertyRef Name="WorkflowId"/>
+					<PropertyRef Name="MovementId"/>
+					<PropertyRef Name="Pernr"/>
+					<PropertyRef Name="AttemptNo"/>
+					<PropertyRef Name="CurrentLevel"/>
+				</Key>
+				<Property Name="WorkflowId" sap:label="Workflow ID" sap:unicode="false" Nullable="false" Type="Edm.Int16"/>
+				<Property Name="MovementId" sap:label="Movement ID" sap:unicode="false" Nullable="false" Type="Edm.Int16"/>
+				<Property Name="Pernr" sap:label="Personnel ID" sap:unicode="false" Nullable="false" Type="Edm.Int32"/>
+				<Property Name="AttemptNo" sap:label="Attempt No" sap:unicode="false" Nullable="false" Type="Edm.Byte"/>
+				<Property Name="CurrentLevel" sap:label="Current Level" sap:unicode="false" Nullable="false" Type="Edm.Byte"/>
+				<Property Name="ApproverPernr" sap:label="Approver Pernr" sap:unicode="false" Type="Edm.Int32"/>
+				<Property Name="Status" sap:label="Status" sap:unicode="false" Type="Edm.String" MaxLength="60"/>
+				<Property Name="AppComment" sap:label="Comment" sap:unicode="false" Type="Edm.String" MaxLength="60"/>
+				<Property Name="AppDate" sap:label="Approval Date" sap:unicode="false" Type="Edm.DateTimeOffset" Precision="0"/>
+				<Property Name="EmailDate" sap:label="Date when email was sent" sap:unicode="false" Type="Edm.DateTimeOffset" Precision="0"/>
+				<Property Name="EmailAdd" sap:label="Email Address" sap:unicode="false" Type="Edm.String" MaxLength="241"/>
+				<Property Name="BackupPernr" sap:label="Backup Pernr" sap:unicode="false" Type="Edm.String" MaxLength="8"/>
+				<Property Name="NextLevel" sap:label="Next Level" sap:unicode="false" Type="Edm.Byte"/>
+				<Property Name="Active" sap:label="Active" sap:unicode="false" Type="Edm.String"/>
+				<Property Name="CreateDate" sap:label="Create Date" sap:unicode="false" Type="Edm.DateTimeOffset" Precision="0"/>
+			</EntityType>
+			<EntityType sap:content-version="1" Name="ety_Details">
+				<Key>
+					<PropertyRef Name="MovementId"/>
+					<PropertyRef Name="Pernr"/>
+					<PropertyRef Name="AttemptNo"/>
+				</Key>
+				<Property Name="MovementId" sap:label="Movement ID" sap:unicode="false" Nullable="false" Type="Edm.Int16"/>
+				<Property Name="Pernr" sap:label="Personnel ID" sap:unicode="false" Nullable="false" Type="Edm.Int32"/>
+				<Property Name="AttemptNo" sap:label="Attempt No" sap:unicode="false" Nullable="false" Type="Edm.Byte"/>
+				<Property Name="Initiator" sap:label="Initiator" sap:unicode="false" Type="Edm.Int32" sap:filterable="false"/>
+				<Property Name="WorkflowStatus" sap:label="Workflow Status" sap:unicode="false" Type="Edm.String" MaxLength="100"/>
+				<Property Name="EmpName" sap:label="Employee Name" sap:unicode="false" Type="Edm.String" MaxLength="40"/>
+				<Property Name="EmpType" sap:label="Employee Type" sap:unicode="false" Type="Edm.String" MaxLength="40"/>
+				<Property Name="Begda" sap:label="Start Date" sap:unicode="false" Type="Edm.DateTimeOffset" Precision="0"/>
+				<Property Name="Endda" sap:label="End Date" sap:unicode="false" Type="Edm.DateTimeOffset" Precision="0"/>
+				<Property Name="Post" sap:label="Position" sap:unicode="false" Type="Edm.String" MaxLength="25"/>
+				<Property Name="JobTitleCurr" sap:label="Current Job Title" sap:unicode="false" Type="Edm.String" MaxLength="70"/>
+				<Property Name="DeptCurr" sap:label="Current Department" sap:unicode="false" Type="Edm.String" MaxLength="100"/>
+				<Property Name="CcCurr" sap:label="Currect Cost Center" sap:unicode="false" Type="Edm.String" MaxLength="10"/>
+				<Property Name="ScheduCur" sap:label="Current Schedule" sap:unicode="false" Type="Edm.String" MaxLength="50"/>
+				<Property Name="LocCur" sap:label="Current Locations" sap:unicode="false" Type="Edm.String" MaxLength="50"/>
+				<Property Name="JobTitleNew" sap:label="New Job Title" sap:unicode="false" Type="Edm.String" MaxLength="70"/>
+				<Property Name="DeptNew" sap:label="New Department" sap:unicode="false" Type="Edm.String" MaxLength="100"/>
+				<Property Name="CcNew" sap:label="New Cost Center" sap:unicode="false" Type="Edm.String" MaxLength="10"/>
+				<Property Name="ScheduNew" sap:label="New Schedule" sap:unicode="false" Type="Edm.String" MaxLength="50"/>
+				<Property Name="LocNew" sap:label="New Locations" sap:unicode="false" Type="Edm.String" MaxLength="50"/>
+				<Property Name="Justification" sap:label="Justification" sap:unicode="false" Type="Edm.String" MaxLength="100"/>
+				<Property Name="Active" sap:label="Active" sap:unicode="false" Type="Edm.String"/>
+				<Property Name="CreateDate" sap:label="Create Date" sap:unicode="false" Type="Edm.DateTimeOffset" Precision="0"/>
+				<NavigationProperty Name="ety_workflowSet" ToRole="ToRole_DetailToWorkflow" FromRole="FromRole_DetailToWorkflow"
+					Relationship="ZGW_HR_PMF_SRV.DetailToWorkflow"/>
+			</EntityType>
+			<EntityType sap:content-version="1" Name="ety_main">
+				<Key>
+					<PropertyRef Name="Pernr"/>
+				</Key>
+				<Property Name="Pernr" sap:label="Pernr" sap:unicode="false" Nullable="false" Type="Edm.Int32"/>
+				<NavigationProperty Name="ety_DetailsSet" ToRole="ToRole_MaintoDetail" FromRole="FromRole_MaintoDetail"
+					Relationship="ZGW_HR_PMF_SRV.MaintoDetail"/>
+			</EntityType>
+			<Association sap:content-version="1" Name="DetailToWorkflow">
+				<End Type="ZGW_HR_PMF_SRV.ety_Details" Role="FromRole_DetailToWorkflow" Multiplicity="1"/>
+				<End Type="ZGW_HR_PMF_SRV.ety_workflow" Role="ToRole_DetailToWorkflow" Multiplicity="*"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_DetailToWorkflow">
+						<PropertyRef Name="MovementId"/>
+						<PropertyRef Name="Pernr"/>
+						<PropertyRef Name="AttemptNo"/>
+					</Principal>
+					<Dependent Role="ToRole_DetailToWorkflow">
+						<PropertyRef Name="MovementId"/>
+						<PropertyRef Name="Pernr"/>
+						<PropertyRef Name="AttemptNo"/>
+					</Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association sap:content-version="1" Name="MaintoDetail">
+				<End Type="ZGW_HR_PMF_SRV.ety_main" Role="FromRole_MaintoDetail" Multiplicity="1"/>
+				<End Type="ZGW_HR_PMF_SRV.ety_Details" Role="ToRole_MaintoDetail" Multiplicity="*"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_MaintoDetail">
+						<PropertyRef Name="Pernr"/>
+					</Principal>
+					<Dependent Role="ToRole_MaintoDetail">
+						<PropertyRef Name="Pernr"/>
+					</Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<EntityContainer Name="ZGW_HR_PMF_SRV_Entities" sap:supported-formats="atom json xlsx" m:IsDefaultEntityContainer="true">
+				<EntitySet sap:content-version="1" Name="ety_workflowSet" sap:searchable="true" sap:deletable="false"
+					EntityType="ZGW_HR_PMF_SRV.ety_workflow"/>
+				<EntitySet sap:content-version="1" Name="ety_DetailsSet" sap:searchable="true" sap:deletable="false" EntityType="ZGW_HR_PMF_SRV.ety_Details"/>
+				<EntitySet sap:content-version="1" Name="ety_mainSet" sap:deletable="false" EntityType="ZGW_HR_PMF_SRV.ety_main" sap:addressable="false"
+					sap:pageable="false" sap:updatable="false" sap:creatable="false"/>
+				<AssociationSet sap:content-version="1" Name="MaintoDetailSet" sap:deletable="false" sap:updatable="false" sap:creatable="false"
+					Association="ZGW_HR_PMF_SRV.MaintoDetail">
+					<End Role="FromRole_MaintoDetail" EntitySet="ety_mainSet"/>
+					<End Role="ToRole_MaintoDetail" EntitySet="ety_DetailsSet"/>
+				</AssociationSet>
+				<AssociationSet sap:content-version="1" Name="DetailToWorkflowSet" sap:deletable="false" sap:updatable="false" sap:creatable="false"
+					Association="ZGW_HR_PMF_SRV.DetailToWorkflow">
+					<End Role="FromRole_DetailToWorkflow" EntitySet="ety_DetailsSet"/>
+					<End Role="ToRole_DetailToWorkflow" EntitySet="ety_workflowSet"/>
+				</AssociationSet>
+			</EntityContainer>
+			<atom:link rel="self" href="http://vhtsvshdap01.hec.tengizchevroil.com:8000/sap/opu/odata/sap/ZGW_HR_PMF_SRV/$metadata"
+				xmlns:atom="http://www.w3.org/2005/Atom"/>
+			<atom:link rel="latest-version" href="http://vhtsvshdap01.hec.tengizchevroil.com:8000/sap/opu/odata/sap/ZGW_HR_PMF_SRV/$metadata"
+				xmlns:atom="http://www.w3.org/2005/Atom"/>
+		</Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

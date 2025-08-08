@@ -1,0 +1,409 @@
+<mvc:View controllerName="tco.pmfApprove.controller.Detail" xmlns="sap.uxap" xmlns:m="sap.m" xmlns:f="sap.f" xmlns:form="sap.ui.layout.form"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns:commons="sap.suite.ui.commons" xmlns:l="sap.ui.layout">
+	<ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false"
+		headerContentPinnable="true" isChildPage="true" upperCaseAnchorBar="false" showNavButton="false">
+		<headerTitle>
+			<ObjectPageDynamicHeaderTitle>
+				<expandedHeading>
+					<m:Title text="{DetailModel>/InitName}" wrapping="true" class="sapUiSmallMarginEnd"/>
+				</expandedHeading>
+				<snappedHeading>
+					<m:FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+						<m:FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+							<f:Avatar src="https://sapui5.hana.ondemand.com/{products>ProductPicUrl}" displaySize="S" displayShape="Square" class="sapUiTinyMarginEnd"/>
+							<m:Title id="EmpName" text="{DetailModel>/InitName}" wrapping="true"/>
+						</m:FlexBox>
+					</m:FlexBox>
+				</snappedHeading>
+				<navigationActions>
+					<!--<m:OverflowToolbarButton type="Transparent" icon="sap-icon://full-screen" press="handleFullScreen" id="enterFullScreenBtn" -->
+					<!--tooltip="Enter Full Screen Mode" visible="{= ${/actionButtonsInfo/midColumn/fullScreen} !== null }"/> -->
+					<!--<m:OverflowToolbarButton type="Transparent" icon="sap-icon://decline" press=".handleClose" tooltip="{i18n>Closecolumn}"-->
+					<!--	visible="{= ${/actionButtonsInfo/midColumn/closeColumn} !== null }"/>-->
+				</navigationActions>
+				<actions>
+					<!--m:Button text="{i18n>Return}" type="Emphasized" press="onReturn" visible="{DetailModel>operation}"/-->
+					<!--<m:Button text="{i18n>Approve}" type="Accept" press="onApprove" visible="{DetailModel>/operation}"/>-->
+					<!--<m:Button text="{i18n>Reject}" type="Reject" press="onReject" visible="{DetailModel>/operation}"/>-->
+					<!--<m:Button text="{i18n>Update}" type="Accept" press="onUpdatePress" visible="{DetailModel>/update}"/>-->
+				</actions>
+			</ObjectPageDynamicHeaderTitle>
+		</headerTitle>
+		<headerContent>
+			<m:FlexBox wrap="Wrap" fitContainer="true" alignItems="Stretch">
+				<f:Avatar src="https://sapui5.hana.ondemand.com/{products>ProductPicUrl}" displaySize="L" displayShape="Square" class="sapUiTinyMarginEnd"></f:Avatar>
+				<m:VBox justifyContent="Center" class="sapUiSmallMarginEnd">
+					<m:Label text="{i18n>InitiatorID}"/>
+					<m:Text id="initiator" text="{DetailModel>/Initiator}"/>
+				</m:VBox>
+				<m:VBox justifyContent="Center" class="sapUiSmallMarginEnd">
+					<m:Label text="{i18n>Name}"/>
+					<m:Text text="{DetailModel>/InitName}"/>
+				</m:VBox>
+				<m:VBox justifyContent="Center" class="sapUiSmallMarginEnd">
+					<m:Label text="{i18n>PositionName}"/>
+					<m:Text text="{DetailModel>/InitPos}"/>
+				</m:VBox>
+				<m:VBox justifyContent="Center" class="sapUiSmallMarginEnd">
+					<m:Label text="{i18n>Department}"/>
+					<m:Text text="{DetailModel>/InitDept}"/>
+				</m:VBox>
+			</m:FlexBox>
+		</headerContent>
+		<sections>
+			<ObjectPageSection title="{i18n>GeneralInformation}">
+				<subSections>
+					<ObjectPageSubSection>
+						<blocks>
+							<form:SimpleForm id="DisplayGen1" maxContainerCols="2" editable="false" layout="ResponsiveGridLayout" labelSpanL="12" labelSpanM="12"
+								emptySpanL="0" emptySpanM="0" columnsL="2" columnsM="2">
+								<form:content>
+									<m:Label text="{i18n>TCOIDNumber}"/>
+									<m:Input id="employeeName" value="{path:'DetailModel>/Pernr'}" editable="false"/>
+									<m:Label text="{i18n>EmployeeName}"/>
+									<m:Input id="employeeInput" value="{path:'DetailModel>/EmpName'}" editable="false"/>
+									<m:Label text="{i18n>BeginDate}"/>
+									<!--<m:Text text="{DetailModel>/Begda}"/>-->
+									<m:DatePicker id="begDate" editable="false" value="{path:'DetailModel>/Begda', type:'sap.ui.model.type.Date'}"/>
+									<m:Label text="{i18n>Department}"/>
+									<m:Input value="{path:'DetailModel>/DeptCurr'}" editable="false"/>
+									<m:Label text="{i18n>JustificationRes}"/>
+									<m:TextArea id="Justification" value="{path:'DetailModel>/Reason'}" editable="false"/>
+								</form:content>
+							</form:SimpleForm>
+							<form:SimpleForm id="DisplayGen2" maxContainerCols="2" editable="false" layout="ResponsiveGridLayout" labelSpanL="12" labelSpanM="12"
+								emptySpanL="0" emptySpanM="0" columnsL="2" columnsM="2">
+								<form:content>
+									<m:Label text="{i18n>Position1}"/>
+									<m:Input id="currPost" value="{path:'DetailModel>/Post'}" editable="false"/>
+									<m:Label text="{i18n>EmployeeType}"/>
+									<m:Input id="EmpType" value="{path:'DetailModel>/EmpType'}" editable="false"/>
+									<m:Label text="{i18n>EndDate}"/>
+									<!--<m:Text text="{DetailModel>/Endda}"/>-->
+									<m:DatePicker id="endDate" editable="false" value="{path:'DetailModel>/Endda', type:'sap.ui.model.type.Date'}"/>
+									<m:Label id="refLabel" text="{i18n>Referred}" visible="false"/>
+									<m:Input id="Ref" editable="false" visible="false"/>
+									<m:Label text="{i18n>Justification}"/>
+									<m:TextArea id="JustText" value="{path:'DetailModel>/Justification'}" editable="false"/>
+								</form:content>
+							</form:SimpleForm>
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+			<ObjectPageSection title="{i18n>CurrentInformation}">
+				<subSections>
+					<ObjectPageSubSection>
+						<blocks>
+							<form:SimpleForm id="Display1" maxContainerCols="2" editable="false" layout="ResponsiveGridLayout" labelSpanL="12" labelSpanM="12"
+								emptySpanL="0" emptySpanM="0" columnsL="2" columnsM="2">
+								<form:content>
+									<!--m:Label text="{i18n>Begindate}"/>
+									<m:Text text="{DetailModel>Begda}"/-->
+									<m:Label text="{i18n>currJobTitle}"/>
+									<!--<m:Text text="{DetailModel>/JobTitleCurr}"/>-->
+									<m:Input id="currJobTitle" value="{path:'DetailModel>/JobTitleCurr'}" editable="false"/>
+									<m:Label text="{i18n>PositionStartDate}"/>
+									<m:DatePicker id="posStDt" editable="false" value="{path:'DetailModel>/BegdaCurr', type:'sap.ui.model.type.Date'}"/>
+									<m:Label text="{i18n>Current} {i18n>Department}"/>
+									<!--<m:Text text="{DetailModel>/DeptCurr}"/>-->
+									<m:Input id="currDept" value="{path:'DetailModel>/DeptCurr'}" editable="false"/>
+									<m:Label text="{i18n>currPayLevel}"/>
+									<!--<m:Text text="{DetailModel>/PayScaleCur}"/>-->
+									<m:Input id="currPay" value="{path:'DetailModel>/PayScaleCur'}" editable="false"/>
+									<m:Label text="{i18n>Current} {i18n>Workschedule}"/>
+									<!--<m:Text text="{DetailModel>/ScheduCur}"/>-->
+									<m:Input id="currWS" value="{path:'DetailModel>/ScheduCur'}" editable="false"/>
+									<m:Label text="{i18n>Current} {i18n>LineSupervisor}"/>
+									<!--<m:Text text="{DetailModel>/AppPernr}"/>-->
+									<m:Input id="currLS" value="{path:'DetailModel>/AppNameCur'}" editable="false"/>
+								</form:content>
+							</form:SimpleForm>
+							<form:SimpleForm id="Display11" maxContainerCols="2" editable="false" layout="ResponsiveGridLayout" labelSpanL="12" labelSpanM="12"
+								emptySpanL="0" emptySpanM="0" columnsL="1" columnsM="1">
+								<form:content>
+									<m:Label text="{i18n>Current} {i18n>PositionStatus}"/>
+									<!--<m:Text text="{DetailModel>/PosTypeCurr}"/>-->
+									<m:Input id="currPosStat" value="{path:'DetailModel>/PosTypeCurr'}" editable="false"/>
+									<m:Label text="{i18n>PositionEndDate}"/>
+									<m:DatePicker id="posEndDt" editable="false" value="{path:'DetailModel>/EnddaCurr', type:'sap.ui.model.type.Date'}"/>
+									<m:Label text="{i18n>Current} {i18n>ControllingArea}"/>
+									<m:Input id="cntrlArea" value="{path:'DetailModel>/CareaCurr'}" editable="false"/>
+									<m:Label text="{i18n>Current} {i18n>CostCenter}"/>
+									<m:Input id="currCC" value="{path:'DetailModel>/CcCurr'}" editable="false"/>
+									<m:Label text="{i18n>currBaseSal}"/>
+									<!--<m:Text text="{DetailModel>/AnnBaseCurr}"/>-->
+									<m:Input id="currBaseSal" value="{path:'DetailModel>/AnnBaseCurr'}" editable="false"/>
+									<m:Label text="{i18n>currWorkLocation}"/>
+									<!--<m:Text text="{DetailModel>/LocCur}"/>-->
+									<m:Input id="currWL" value="{path:'DetailModel>/LocCur'}" editable="false"/>
+								</form:content>
+							</form:SimpleForm>
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+			<ObjectPageSection title="{i18n>NewInformation}">
+				<subSections>
+					<ObjectPageSubSection>
+						<blocks>
+							<form:SimpleForm id="Display2" maxContainerCols="2" editable="false" layout="ResponsiveGridLayout" labelSpanL="12" labelSpanM="12"
+								emptySpanL="0" emptySpanM="0" columnsL="2" columnsM="2">
+								<form:content>
+									
+									<m:Label id="posLbltext" text="{i18n>Position}" visible="true"/>
+									<m:Input id="Position" type="Text" placeholder="Enter Position..." showValueHelp="true" valueHelpOnly="true"
+										value="{path:'DetailModel>/PostNew'}" valueHelpRequest="handleValueHelpPosition" required="true" 
+										visible="true" editable="false"/>
+									<m:Label text="{i18n>New} {i18n>JobTitle}"/>
+									<!--<m:Text text="{DetailModel>/JobTitleNew}"/>-->
+									<m:Input id="JobTitle" value="{path:'DetailModel>/JobTitleNew'}" editable="false"/>
+									<m:Label text="{i18n>PositionStartDate}"/>
+									<m:DatePicker id="newPosStDt" editable="false" value="{path:'DetailModel>/BegdaNew', type:'sap.ui.model.type.Date'}"/>
+									<m:Label text="{i18n>newPayLevel}"/>
+									<!--<m:Text text="{DetailModel>/PayScaleNew}"/>-->
+									<!--<m:Input id="psgHourly" value="{path:'DetailModel>/PayScaleNew'}" editable="false"/>-->
+									<m:ComboBox id="PayScale" value="{path:'DetailModel>/PayScaleNew'}" items="{TripModel>/ety_payscaleSet}" editable="false" change="onChange">
+										<core:Item key="{TripModel>PayScale}" text="{TripModel>PayScale}"/>
+									</m:ComboBox>
+									<m:Label text="{i18n>New} {i18n>Department}"/>
+									<!--<m:Text text="{DetailModel>/DeptNew}"/>-->
+									<m:Input id="Depart" value="{path:'DetailModel>/DeptNew'}" editable="false"/>
+									<m:Label text="{i18n>New} {i18n>Workschedule}"/>
+									<!--<m:Text text="{DetailModel>/ScheduNew}"/>-->
+									<m:Input id="WS" value="{path:'DetailModel>/ScheduNew'}" editable="false"/>
+									
+									<!-- GIBG change-->
+									<m:Label text="{i18n>BeginDate}"/>
+									<m:DatePicker id="begDate1" editable="false" value="{path:'DetailModel>/Begda', type:'sap.ui.model.type.Date'}"/>
+									<m:Label text="{i18n>EndDate}"/>
+									<m:DatePicker id="endDate1" editable="false" value="{path:'DetailModel>/Endda', type:'sap.ui.model.type.Date'}"/>
+									
+								</form:content>
+							</form:SimpleForm>
+							<form:SimpleForm id="Display21" maxContainerCols="2" editable="false" layout="ResponsiveGridLayout" labelSpanL="12" labelSpanM="12"
+								emptySpanL="0" emptySpanM="0" columnsL="1" columnsM="1">
+								<form:content>
+									<m:Label text="{i18n>New} {i18n>PositionStatus}"/>
+									<!--<m:Text text="{DetailModel>/JobTitleNew}"/>-->
+									<m:Input id="posStat" value="{path:'DetailModel>/PosTypeNew'}" editable="false"/>
+									<m:Label text="{i18n>New} {i18n>ControllingArea}"/>
+									<m:Input id="cntrlAreaNew" value="{path:'DetailModel>/CareaNew'}" editable="false"/>
+									<m:Label text="{i18n>New} {i18n>CostCenter}"/>
+									<m:Input id="cc" value="{path:'DetailModel>/CcNew'}" editable="false"/>
+									<m:Label text="{i18n>PositionEndDate}"/>
+									<m:DatePicker id="newPosEndDt" editable="false" value="{path:'DetailModel>/EnddaNew', type:'sap.ui.model.type.Date'}"/>
+									<m:Label text="{i18n>newBaseSal}"/>
+									<!--<m:Text text="{DetailModel>/AnnBaseNew}"/>-->
+									<m:Input id="BaseSal" value="{path:'DetailModel>/AnnBaseNew'}" editable="false" type="Number"/>
+									<m:Label text="{i18n>New} {i18n>WorkLocation}"/>
+									<!--<m:Text text="{DetailModel>/LocNew}"/>-->
+									<m:Input id="WL" value="{path:'DetailModel>/LocNew'}" editable="false"/>
+									<m:Label text="{i18n>New} {i18n>LineSupervisor}"/>
+									<m:Input id="LS" value="{path:'DetailModel>/AppNameNew'}" editable="false"/>
+								</form:content>
+							</form:SimpleForm>
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+			<ObjectPageSection title="{i18n>Attachments}">
+				<subSections>
+					<ObjectPageSubSection>
+						<blocks>
+							<m:UploadCollection
+								noDataDescription="{i18n>UploadText1}"
+								uploadUrl="/sap/opu/odata/sap/ZHR_ATTACHMENT_SRV/FilesSet"
+								id="UploadCollection"
+								multiple="true"
+								sameFilenameAllowed="true"
+								instantUpload="false"
+								beforeUploadStarts="onBeforeUploadStarts"
+								items="{
+									path: 'DetailModel>/files',
+									templateShareable: false}">
+								<m:items>
+									<m:UploadCollectionItem
+										visibleDelete="false"
+										visibleEdit="false"
+										url="{DetailModel>__metadata/media_src}"
+										fileName="{DetailModel>Name}">
+									</m:UploadCollectionItem>
+								</m:items>
+							</m:UploadCollection>
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+			<!--ObjectPageSection title="{i18n>ApprvStatus}">
+				<subSections>
+					<ObjectPageSubSection>
+						<blocks>
+							<m:Table id="ApproveTable" items="{path : 'DetailModel>ety_workflowSet/results'}" >
+								<m:headerToolbar>
+									<m:OverflowToolbar>
+										<m:ToolbarSpacer/>
+										<m:Button icon="sap-icon://add" tooltip="{i18n>AddTripPoints}" press="onAddFrag"/>
+										<m:Button icon="sap-icon://delete" tooltip="{i18n>DeleteTripPoints}" press="onDelTrip"/>
+									</m:OverflowToolbar>
+								</m:headerToolbar>
+								<m:columns>
+									<m:Column>
+										<m:Text text="{i18n>Approver}"/>
+									</m:Column>
+									<m:Column>
+										<m:Text text="{i18n>Status}"/>
+									</m:Column>
+								</m:columns>
+								<m:items>
+									<m:ColumnListItem>
+										<m:cells>
+											<m:ObjectIdentifier title="{DetailModel>ApproverPernr} " text="{DetailModel>AppDate}"/>
+											<m:ObjectIdentifier title="{DetailModel>Status} " text="{DetailModel>AppComment}"/>
+										</m:cells>
+									</m:ColumnListItem>
+								</m:items>
+							</m:Table>
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection-->
+			<!--QXYO -->
+			<ObjectPageSection title="{i18n>ApprvComments}">
+				<subSections>
+					<ObjectPageSubSection>
+						<blocks>
+							<form:SimpleForm id="Display22" maxContainerCols="2" editable="false" layout="ResponsiveGridLayout" labelSpanL="12" labelSpanM="12"
+								emptySpanL="0" emptySpanM="0" columnsL="2" columnsM="2">
+								<form:content>
+									<m:Label id="LineCommLbl" text="Line Supervisor" visible="false"/>
+									<m:Input id="LineComm" value="{path:'DetailModel>/LineComm'}" editable="false" visible="false" />
+									<m:Label id="HRBPCommLbl" text="HR BP" visible="false"/>
+									<m:Input id="HRBPComm" value="{path:'DetailModel>/HRBPComm'}" editable="false" visible="false"/>
+									<m:Label id="BPMNCommLbl" text="HR BP Manager" visible="false"/>
+									<m:Input id="BPMNComm" value="{path:'DetailModel>/BPMNComm'}" editable="false" visible="false"/>
+									<m:Label id="TRTECommLbl" text="TR Team" visible="false"/>
+									<m:Input id="TRTEComm" value="{path:'DetailModel>/TRTEComm'}" editable="false" visible="false"/>
+									<m:Label id="HRSPCommLbl" text="HR Specialist" visible="false"/>
+									<m:Input id="HRSPComm" value="{path:'DetailModel>/HRSPComm'}" editable="false" visible="false"/>
+									<m:Label id="RetCommLbl" text="Return comments" visible="false"/>
+									<m:Input id="RetComm" value="{path:'DetailModel>/RETComm'}" editable="false" visible="false"/>
+								</form:content>
+							</form:SimpleForm>
+							<form:SimpleForm id="Display23" maxContainerCols="2" editable="false" layout="ResponsiveGridLayout" labelSpanL="12" labelSpanM="12"
+								emptySpanL="0" emptySpanM="0" columnsL="1" columnsM="1">
+								<form:content>
+									<m:Label id="LineEnameLbl" labelFor="LineEname"  text="{i18n>ProcessedBy}" visible="false"/>
+									<m:Input id="LineEname" value="{path:'DetailModel>/LineEname'} {path:'DetailModel>/LinePer'}"  editable="false" visible="false" />
+									<m:Label id="HRBPEnameLbl" labelFor="HRBPEname"  text="{i18n>ProcessedBy}" visible="false"/>
+									<m:Input id="HRBPEname" value="{path:'DetailModel>/HRBPEname'} {path:'DetailModel>/HRBPPer'}"  editable="false" visible="false"/>
+									<m:Label id="BPMNEnameLbl" labelFor="BPMNEname"  text="{i18n>ProcessedBy}" visible="false"/>
+									<m:Input id="BPMNEname" value="{path:'DetailModel>/BPMNEname'} {path:'DetailModel>/BPMNPer'}"  editable="false" visible="false" />
+									<m:Label id="TRTEEnameLbl" labelFor="TRTEEname"  text="{i18n>ProcessedBy}" visible="false"/>
+									<m:Input id="TRTEEname" value="{path:'DetailModel>/TRTEEname'} {path:'DetailModel>/TRTEPer'}"  editable="false" visible="false"/>
+									<m:Label id="HRSPEnameLbl" labelFor="HRSPEname"  text="{i18n>ProcessedBy}" visible="false"/>
+									<m:Input id="HRSPEname" value="{path:'DetailModel>/HRSPEname'} {path:'DetailModel>/HRSPPer'}"  editable="false" visible="false"/>
+									<m:Label id="RETEnameLbl" labelFor="RETEname"  text="{i18n>ProcessedBy}" visible="false"/>
+									<m:Input id="RETEname" value="{path:'DetailModel>/RETEname'} {path:'DetailModel>/RETPer'}"  editable="false" visible="false"/>
+								</form:content>
+							</form:SimpleForm>
+							<form:SimpleForm id="Display24" maxContainerCols="2" editable="false" layout="ResponsiveGridLayout" labelSpanL="12" labelSpanM="12"
+								emptySpanL="0" emptySpanM="0" columnsL="1" columnsM="1">
+								<form:content>
+									<m:Label id="LineDatLbl" labelFor="LineDat"  text="{i18n>ProcessedOn}" visible="true"/>
+									<m:Input id="LineDat"  editable="false" value="{path:'DetailModel>/LineDat', type:'sap.ui.model.type.Date'}" visible="false" />
+									<m:Label id="HRBPDatLbl" labelFor="HRBPDat"  text="{i18n>ProcessedOn}" visible="false"/>
+									<m:Input id="HRBPDat"  editable="false" value="{path:'DetailModel>/HRBPDat', type:'sap.ui.model.type.Date'}" visible="false"/>
+									<m:Label id="BPMNDatLbl" labelFor="BPMNDat"  text="{i18n>ProcessedOn}" visible="false"/>
+									<m:Input id="BPMNDat"  editable="false" value="{path:'DetailModel>/BPMNDat', type:'sap.ui.model.type.Date'}" visible="false" />
+									<m:Label id="TRTEDatLbl" labelFor="TRTEDat"  text="{i18n>ProcessedOn}" visible="false"/>
+									<m:Input id="TRTEDat"  editable="false" value="{path:'DetailModel>/TRTEDat', type:'sap.ui.model.type.Date'}" visible="false" />
+									<m:Label id="HRSPDatLbl" labelFor="HRSPDat"  text="{i18n>ProcessedOn}" visible="false"/>
+									<m:Input id="HRSPDat"  editable="false" value="{path:'DetailModel>/HRSPDat', type:'sap.ui.model.type.Date'}" visible="false" />
+									<m:Label id="RETDatLbl" labelFor="RETDat"  text="{i18n>ProcessedOn}" visible="false"/>
+									<m:Input id="RETDat"  editable="false" value="{path:'DetailModel>/RETDat', type:'sap.ui.model.type.Date'}" visible="false" />
+			
+								</form:content>
+							</form:SimpleForm>
+							
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+			<!--end of QXYO-->
+			<!--start of Previpsly commented nvas-->
+			<!--m:Panel height="400px">
+		<commons:Timeline
+		id="idTimeline"
+		itemFiltering="onItemFiltering"
+		enableDoubleSided="true"
+		groupByType="Year"
+		groupBy="dateTime"
+		textHeight="8"
+		height="500rem"
+		sortOldestFirst="true">
+		<commons:content>
+			<commons:TimelineItem
+				userName="Laurent Dubois"
+				title="Accounts Payables Manager"
+				userPicture="/images/Laurent_Dubois.png"
+				icon="sap-icon://activity-individual"
+				filterValue="Accounts Payables Manager"
+				text="Plans, organizes and manages the operations and activities of an accounts payables.&#xA;Supervises employees and monitors activities.&#xA;Final check of accounts payable payments and sign off.&#xA;Reporting to the head of finance.&#xA;&#xA; I am a diligent person. I put great attention to detail."
+				dateTime="Date(1371020400000)">
+			</commons:TimelineItem>
+			<commons:TimelineItem
+				userName="Sabine Mayer"
+				title="Configuration Expert"
+				filterValue="Configuration Expert"
+				userPicture="/images/Sabine_Mayer.png"
+				icon="sap-icon://settings"
+				text="Implementing new Public Cloud ERP Financials system into his company and keeping it aligned with business.&#xA;During the initial set-up of an ERP system: Customizing Financial Accounting settings such as organizational  structures, chart of accounts, and tax configuration (as part of implementation projects).&#xA;During the ongoing maintenance of the configuration: Adapting the configuration to organizational and  process changes in business. I’m a versatile person. I keep the big picture in mind."
+				dateTime="Date(1376290800000)">
+			</commons:TimelineItem>
+			<commons:TimelineItem
+				userName="Alain Chevalier"
+				title="Credit Analyst"
+				filterValue="Credit Analyst"
+				userPicture="/images/Alain_Chevalier.png"
+				icon="sap-icon://manager-insight"
+				text="Responsible for a high number of accounts (ca. 4000 customers).&#xA;Monitor the credit risk of his customers.&#xA;Focus on changes in his customer’s credit situation.&#xA;Recurring checks on a regular basis.&#xA;Decide on credit blocked sales orders.&#xA;Decide on credit limits for his customers (according the company’s credit policy).&#xA;&#xA;I almost always find a pragmatic solution, that’s acceptable for my customers and my company."
+				dateTime="Date(1332403200000)">
+			</commons:TimelineItem>
+			<commons:TimelineItem
+				userName="Monique Legrand"
+				title="GL Accountant"
+				filterValue="GL Accountant"
+				userPicture="/images/Monique_Legrand.png"
+				icon="sap-icon://account"
+				text="Ensure and adjust correct structuring of company (e.g. chart of accounts, legal/management entities , profit centers etc. …).&#xA;Ensure accuracy of financial data (profit center data).&#xA;Explain financial data for both compliance and management purposes  (Profit center reporting).&#xA;Execute, check, and explain period-end close.&#xA;Identify root causes of issues on accounts, track and correct these.&#xA;&#xA;\I am a diligent person. I  put great attention to detail"
+				dateTime="Date(1422777600000)">
+			</commons:TimelineItem>
+			
+		</commons:content>
+	</commons:Timeline>
+	
+	</m:Panel-->
+			<!-- end of Previpsly commented nvas-->
+			<!--qxyo-->
+			<!--				</m:Panel>-->
+			<!--			</blocks>-->
+			<!--		</ObjectPageSubSection>-->
+			<!--	</subSections>-->
+			<!--</ObjectPageSection>-->
+			<!--qxyo-->
+		</sections>
+		<footer>
+			<m:OverflowToolbar>
+				<m:ToolbarSpacer/>
+				<!--<m:Button type="Accept" text="{i18n>Save}"/>-->
+				<!--<m:Button type="Reject" text="{i18n>Cancel}"/>-->
+				<!--<m:Button text="{i18n>Return}" type="Emphasized" press="onReturn" visible="{DetailModel>operation}"/-->
+				<m:Button id="appr" text="{i18n>Approve}" type="Accept" press="onApprove" enabled="true"/>
+				<m:Button text="{i18n>Reject}" type="Reject" press="onReject" visible="true"/>
+				<m:Button id="updBtn" text="{i18n>Update}" type="Accept" press="onUpdatePress" visible="false"/>
+				<m:Button id="retBtn" text="{i18n>Return}" type="Accept" press="onReturn" visible="false"/>
+			</m:OverflowToolbar>
+		</footer>
+	</ObjectPageLayout>
+</mvc:View>
